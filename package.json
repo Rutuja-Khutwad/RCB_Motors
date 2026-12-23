@@ -1,0 +1,45 @@
+{
+  "name": "rcb-motors",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RCB Motors — premium pre-owned car dealership website and stock management",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "dev": "npm run build -w @rcbmotors/shared && concurrently -k -n shared,server,client -c yellow,cyan,magenta \"npm run dev -w @rcbmotors/shared\" \"npm run dev -w @rcbmotors/server\" \"npm run dev -w @rcbmotors/client\"",
+    "build": "npm run build -w @rcbmotors/shared && npm run build -w @rcbmotors/server && npm run build -w @rcbmotors/client",
+    "lint": "eslint .",
+    "test": "npm run test -w @rcbmotors/client",
+    "link-check": "node scripts/link-check.mjs",
+    "typecheck": "npm run typecheck -w @rcbmotors/shared && npm run typecheck -w @rcbmotors/server && npm run typecheck -w @rcbmotors/client",
+    "seed": "npm run db:seed -w @rcbmotors/server",
+    "db:migrate": "npm run db:migrate -w @rcbmotors/server",
+    "db:generate": "npm run db:generate -w @rcbmotors/server",
+    "db:studio": "npm run db:studio -w @rcbmotors/server",
+    "free-ports": "node scripts/free-ports.mjs",
+    "start": "npm run start -w @rcbmotors/server",
+    "bundle-report": "node scripts/bundle-report.mjs",
+    "backup": "node scripts/backup.mjs",
+    "restore": "node scripts/restore.mjs",
+    "backfill-client-logo-variants": "npm run build -w @rcbmotors/shared && npm run build -w @rcbmotors/server && node scripts/backfill-client-logo-variants.mjs",
+    "apply-car-artwork": "npm exec -w @rcbmotors/server -- tsx ../scripts/apply-car-artwork.ts",
+    "postinstall": "npm run db:generate -w @rcbmotors/server"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.18.0",
+    "concurrently": "9.1.2",
+    "eslint": "9.18.0",
+    "eslint-plugin-react-hooks": "5.1.0",
+    "eslint-plugin-react-refresh": "0.4.16",
+    "globals": "15.14.0",
+    "typescript": "5.7.3",
+    "typescript-eslint": "8.20.0"
+  },
+  "license": "ISC"
+}
